@@ -38,7 +38,7 @@ bone-quiz/
 ├── practice.html       练习设置页（范围/题型/题数）
 ├── quiz.html           答题页（点图掩膜判定/选择/判断）
 ├── kb.html / kb-cat.html / kb-bone.html   知识库三级页
-├── styles.css          全站样式（CSS 变量主题，当前 v=6）
+├── styles.css          全站样式（CSS 变量主题，当前 v=7）
 ├── app.js / setup.js / kb.js / home.js    各页脚本
 ├── assets/
 │   ├── bones.json      骨库事实数据（53 条）★内容核心
@@ -112,7 +112,7 @@ handoff/待审核题清单.csv  122 道待审核题（本包根目录也有一�
 
 ### 4.5 缓存版本号规则
 
-- HTML 引用 css/js 一律带 `?v=N`：**改了哪个文件就把对应版本号 +1**（当前 styles v=6 / app v=4 / setup v=2 / kb v=2 / home v=6 / home css v=3 / learn css·js v=1）。
+- HTML 引用 css/js 一律带 `?v=N`：**改了哪个文件就把对应版本号 +1**（当前 styles v=7 / app v=5 / setup v=2 / kb v=2 / home v=7 / home css v=4 / learn css·js v=1）。
 - 骨图 src 带 `?v={bones.json.ver}`；题库 fetch 用 `cache:'no-store'`。
 
 ## 5. 学习模块范围（建议方案，可调整）
@@ -131,6 +131,7 @@ handoff/待审核题清单.csv  122 道待审核题（本包根目录也有一�
 
 > 2026-11-22 首页 v2 重设计（孟睿超）：index.html 重写 + 新增 home.css + home.js v5。中央整副骨架四分区 hover 高光 / 点击进知识库（命中逻辑同 kb.js）、今日一骨标本签（按日期确定性抽骨 + 换一块）、localStorage 数据条（累计答题 / 正确率 / 待复习错题 / 已学，滚动计数）、标本馆视觉（印章 logo / 纸纹网格 / 漂移暖光 / 分层入场）。未改 styles.css 与其他页面；桌面 + 390px 实测通过。
 > 同日精修（home.js v6 / home.css v3）：骨架加标本图版框（四角裁切标记 + PLATE I 图版标题 + 四分区引线标注随 hover 同步 + 比例尺），数据条标签改中英双行防断词；桌面 1440 与真 390 整页截图复核无溢出、无遮挡。
+> 2026-11-23 首页回归门户布局（孟睿超反馈：主页面不展示人体骨骼，骨架只留在知识库）：index.html 恢复 hero + 三模块卡门户（styles.css 原有 .home/.hero/.modules 样式），骨架主视觉/图版框/引线标注全部移除；今日标本与个人数据保留为模块卡下方双卡行（home.css v4 重写为暗色玻璃面板行，home.js v7 删除骨架命中逻辑）。知识库 kb.html 的可交互骨架不变。桌面 1440 + 真 390 实测无溢出、控制台零报错；论坛插图 01/02 已重截。
 
 样式要求：复用 `styles.css` 的 CSS 变量与现有组件类（`.card / .bone-card / .back / .chip` 等），暖纸色 + 朱红 + 黛蓝的医学图谱气质，**不引第二套 UI 框架**。移动端 390px 宽必须可用。
 
